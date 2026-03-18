@@ -1,4 +1,4 @@
-﻿namespace Bai13
+﻿namespace Bai14
 {
     internal class Student
     {
