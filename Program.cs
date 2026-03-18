@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Bai9
+namespace Bai10
 {
     internal class Program
     {
@@ -16,13 +16,11 @@ namespace Bai9
                 Console.Write("list[{0}] = ", i);
                 list.Add(int.Parse(Console.ReadLine()));
             }
-            List<int> newList = new List<int>();
-            foreach (int i in list)
-                if (!newList.Contains(i))
-                    newList.Add(i);
-            Console.Write("Danh sach moi khong co phan tu trung: ");
-            foreach (int i in newList)
-                Console.Write(" {0} ", i);
+            int min = list[0];
+            for (int i = 1; i < n; i++)
+                if (list[i] < min)
+                    min = list[i];
+            Console.Write("So nho nhat trong danh sach: {0}", min);
             Console.ReadKey();
         }
     }
