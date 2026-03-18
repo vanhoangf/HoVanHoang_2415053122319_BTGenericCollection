@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Bai2
+namespace Bai3
 {
     internal class Program
     {
@@ -16,10 +16,11 @@ namespace Bai2
                 Console.Write("list[{0}] = ", i);
                 list.Add(int.Parse(Console.ReadLine()));
             }
-            int tong = 0;
-            foreach (int i in list)
-                tong = tong + i;
-            Console.Write("Tong cac phan tu cua danh sach: {0}", tong);
+            int max = list[0];
+            for (int i = 1; i < n; i++)
+                if (list[i] > max)
+                    max = list[i];
+            Console.Write("So lon nhat trong danh sach: {0}", max);
             Console.ReadKey();
         }
     }
