@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Bai7
+namespace Bai8
 {
     internal class Program
     {
@@ -17,15 +17,13 @@ namespace Bai7
                 list.Add(int.Parse(Console.ReadLine()));
             }
             int tg;
-            for (int i = 0; i < n - 1; i++)
-                for (int j = i + 1; j < n; j++)
-                    if (list[i] > list[j])
-                    {
-                        tg = list[i];
-                        list[i] = list[j];
-                        list[j] = tg;
-                    }
-            Console.Write("Day sau khi sap xep tang dan: ");
+            for (int i = 0; i < n / 2; i++)
+            {
+                tg = list[i];
+                list[i] = list[n - 1 - i];
+                list[n - 1 - i] = tg;
+            }
+            Console.Write("Day sau khi dao nguoc: ");
             foreach (int i in list)
                 Console.Write(" {0} ", i);
             Console.ReadKey();
