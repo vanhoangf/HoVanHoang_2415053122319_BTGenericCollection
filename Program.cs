@@ -1,26 +1,22 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Bai4
+namespace Bai5
 {
     internal class Program
     {
         static void Main(string[] args)
         {
             Console.WriteLine("Ho ten: Ho Van Hoang\nMSV: 2415053122319\nLop: 225LTC#01\n");
-            List<int> list = new List<int>();
-            Console.Write("Nhap so luong phan tu cua danh sach: ");
-            int n = int.Parse(Console.ReadLine());
-            for (int i = 0; i < n; i++)
-            {
-                Console.Write("list[{0}] = ", i);
-                list.Add(int.Parse(Console.ReadLine()));
-            }
-            int dem = 0;
-            foreach (int i in list)
-                if (i % 2 == 0)
-                    dem++;
-            Console.Write("So luong so chan trong danh sach: {0}", dem);
+            List<string> list = new List<string>() {"Hoang", "Phuong", "Thinh", "Long", "Nhat"};
+            Console.Write("Nhap vao ten muon xoa: ");
+            string ten = Console.ReadLine();
+            for (int i = (list.Count - 1); i >=0 ; i--)
+                if (list[i].Equals(ten, StringComparison.OrdinalIgnoreCase))
+                    list.Remove(list[i]);
+            Console.Write("Danh sach ten sinh vien con lai: ");
+            foreach (string i in list)
+                Console.Write(" {0} ", i);
             Console.ReadKey();
         }
     }
